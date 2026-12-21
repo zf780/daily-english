@@ -1,0 +1,11 @@
+# 还原出来的二进制资产不入库（来源是 audio-b64/ 与 assets-manifest.json）
+audio/
+使用说明.pdf
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 依赖
+node_modules/
