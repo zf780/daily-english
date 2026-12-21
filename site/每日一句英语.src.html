@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0b429'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%232a1a02'%3EA%3C/text%3E%3C/svg%3E">
+<title>每日一句英语 · One Sentence a Day</title>
+<style>
+:root{
+  --bg:#0e1116; --bg2:#131822; --card:#171c26; --card2:#1d2430;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --text:#e9ecf3; --muted:#98a2b3; --dim:#6b7484;
+  --amber:#f0b429; --amber2:#f5c95c; --teal:#3ddc97; --rose:#ff7a85; --violet:#9b8cff;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.75);
+  --radius:18px;
+}
+html[data-theme="light"]{
+  --bg:#f6f4f0; --bg2:#efece6; --card:#ffffff; --card2:#faf8f5;
+  --line:rgba(20,24,32,.10); --line2:rgba(20,24,32,.18);
+  --text:#1b1f28; --muted:#5d6675; --dim:#8b94a3;
+  --amber:#d99400; --amber2:#b87c00; --teal:#0f9d69; --rose:#d93a48; --violet:#6d5bd0;
+  --shadow:0 14px 34px -18px rgba(30,35,45,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0; background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(240,180,41,.10), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%, rgba(61,220,151,.09), transparent 60%),
+    var(--bg);
+  color:var(--text); font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:940px;margin:0 auto;padding:18px 18px 128px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--amber),#e0761f);
+  display:grid;place-items:center;font:700 18px/1 Georgia,serif;color:#2a1a02;box-shadow:0 6px 18px -8px rgba(240,180,41,.9)}
+.brand h1{font-size:17px;margin:0;letter-spacing:.02em;font-weight:700}
+.brand p{margin:0;font-size:11.5px;color:var(--dim);letter-spacing:.16em;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--text);font-weight:600}
+.chip.fire{color:var(--amber);border-color:rgba(240,180,41,.35)}
+.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;font-size:16px;transition:.18s}
+.iconbtn:hover{border-color:var(--line2);background:var(--card2)}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);background:var(--card);
+  border-radius:14px;margin-bottom:18px;overflow-x:auto}
+.tabs button{padding:8px 15px;border-radius:10px;font-size:13.5px;color:var(--muted);white-space:nowrap;transition:.16s}
+.tabs button.on{background:var(--amber);color:#2a1a02;font-weight:600}
+html[data-theme="light"] .tabs button.on{color:#fff}
+.tabs button:not(.on):hover{color:var(--text);background:var(--card2)}
+
+/* ---------- hero card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero{padding:26px 26px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--amber),var(--teal),transparent);opacity:.75}
+.hero-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(240,180,41,.13);
+  color:var(--amber);border:1px solid rgba(240,180,41,.28)}
+.tag.v{background:rgba(157,140,255,.13);color:var(--violet);border-color:rgba(157,140,255,.3)}
+.daynum{font-size:12.5px;color:var(--dim);letter-spacing:.04em}
+.star{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:16px;transition:.16s;background:var(--card2)}
+.star:hover{border-color:var(--amber)}
+.star.on{color:var(--amber);border-color:rgba(240,180,41,.45);background:rgba(240,180,41,.12)}
+
+.sentence{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp(24px,3.6vw,36px);
+  line-height:1.5;margin:0 0 14px;letter-spacing:.005em}
+.sentence .w{border-radius:5px;padding:0 1px;transition:.14s;cursor:pointer}
+.sentence .w:hover{background:rgba(240,180,41,.16);color:var(--amber2)}
+.sentence .w.playing{background:var(--amber);color:#2a1a02}
+.ipa{font-family:"Segoe UI","Lucida Sans Unicode",monospace;font-size:14px;color:var(--teal);
+  letter-spacing:.02em;margin:0 0 12px;line-height:1.7}
+.zh{font-size:16px;color:var(--muted);margin:0 0 14px}
+.tip{display:flex;gap:10px;padding:13px 15px;border-radius:13px;background:var(--card2);
+  border:1px solid var(--line);border-left:3px solid var(--teal);font-size:13.5px;color:var(--muted);line-height:1.65}
+.tip b{color:var(--teal);font-weight:600}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mini{font-size:12.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card2);color:var(--muted);transition:.16s}
+.mini:hover{color:var(--text);border-color:var(--line2)}
+.mini.on{color:var(--amber);border-color:rgba(240,180,41,.4);background:rgba(240,180,41,.1)}
+
+/* ---------- audio deck ---------- */
+.deck{margin-top:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.playbtn{width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,var(--amber2),var(--amber));
+  display:grid;place-items:center;font-size:22px;color:#2a1a02;box-shadow:0 10px 26px -10px rgba(240,180,41,.95);
+  transition:.16s;flex:none}
+.playbtn:hover{transform:translateY(-1px)}
+.playbtn:active{transform:scale(.96)}
+.playbtn.playing{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 26px -10px rgba(240,180,41,.95)}50%{box-shadow:0 10px 34px -6px rgba(240,180,41,1)}}
+.deck-info{flex:1;min-width:190px}
+.deck-info .t{font-size:14px;font-weight:600;margin-bottom:3px}
+.deck-info .s{font-size:12.5px;color:var(--dim)}
+.speeds{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.speeds button{padding:5px 11px;font-size:12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card2);color:var(--muted);transition:.16s;white-space:nowrap}
+.speeds button.on{background:rgba(240,180,41,.14);border-color:rgba(240,180,41,.4);color:var(--amber)}
+.wave{flex:1;min-width:120px;height:40px;display:flex;align-items:center;gap:2.5px}
+.wave i{flex:1;background:var(--line2);border-radius:2px;height:20%;transition:height .12s}
+.wave.live i{background:var(--amber)}
+
+/* ---------- record panel ---------- */
+.rec{margin-top:16px;padding:20px}
+.rec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rec-head h3{margin:0;font-size:14.5px;font-weight:600}
+.recbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:12px;
+  background:linear-gradient(145deg,var(--rose),#d94a58);color:#fff;font-size:14px;font-weight:600;
+  box-shadow:0 10px 24px -12px rgba(255,122,133,.95);transition:.16s}
+.recbtn:hover{transform:translateY(-1px)}
+.recbtn.recording{animation:recblink 1.3s ease-in-out infinite}
+@keyframes recblink{0%,100%{box-shadow:0 10px 24px -12px rgba(255,122,133,.95)}50%{box-shadow:0 10px 30px -4px rgba(255,122,133,1)}}
+.recbtn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.timer{font-family:Consolas,monospace;font-size:15px;color:var(--rose);min-width:58px}
+.folder{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+  padding:7px 12px;border-radius:10px;border:1px dashed var(--line2);background:var(--card2);max-width:100%}
+.folder b{color:var(--teal);font-weight:600;word-break:break-all}
+.folder button{padding:4px 10px;border-radius:7px;border:1px solid var(--line);font-size:12px;color:var(--text);background:var(--card)}
+.folder button:hover{border-color:var(--teal)}
+.rec-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.rec-item{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:12px;
+  background:var(--card2);border:1px solid var(--line);font-size:13px}
+.rec-item .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.rec-item .txt b{color:var(--text);font-weight:600}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(61,220,151,.13);
+  color:var(--teal);border:1px solid rgba(61,220,151,.28);white-space:nowrap}
+.pill.warn{background:rgba(240,180,41,.13);color:var(--amber);border-color:rgba(240,180,41,.3)}
+.pill.gray{background:rgba(255,255,255,.05);color:var(--dim);border-color:var(--line)}
+.rec-item .mini{padding:5px 10px}
+.countdown{font-size:13px;color:var(--amber);min-width:96px}
+
+/* ---------- lists / stats ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.item{padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  cursor:pointer;transition:.16s;position:relative}
+.item:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.item.cur{border-color:var(--amber);background:rgba(240,180,41,.07)}
+.item .n{font-size:11.5px;color:var(--dim);margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.item .e{font-family:Georgia,serif;font-size:15px;line-height:1.5;margin-bottom:6px}
+.item .z{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .badge{position:absolute;top:12px;right:12px;font-size:13px;color:var(--amber)}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);font-size:14px;margin-bottom:14px;outline:none}
+.search:focus{border-color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stat .v{font:700 28px/1.2 Georgia,serif;color:var(--amber)}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:5px}
+.hint{font-size:13px;color:var(--dim);padding:12px 14px;border-radius:12px;background:var(--card2);
+  border:1px dashed var(--line2);line-height:1.7}
+.empty{text-align:center;padding:48px 20px;color:var(--dim);font-size:14px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:0 14px 14px;
+  background:linear-gradient(to top,var(--bg) 55%,transparent)}
+.nav-inner{display:flex;gap:4px;padding:6px;border-radius:16px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow);max-width:560px;width:100%}
+.nav-inner button{flex:1;padding:9px 4px;border-radius:11px;font-size:12.5px;color:var(--muted);transition:.16s}
+.nav-inner button:hover{color:var(--text);background:var(--card2)}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(4,6,10,.66);backdrop-filter:blur(4px);z-index:60;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.mask.on{display:flex}
+.modal{width:min(560px,100%);max-height:86vh;overflow:auto;padding:22px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 16px;font-size:16px}
+.setrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.setrow:last-of-type{border-bottom:none}
+.setrow .k{flex:1}
+.setrow .k small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+select,input[type=text]{padding:7px 10px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);font-size:13px;outline:none}
+.sw{width:44px;height:25px;border-radius:999px;background:var(--line2);position:relative;transition:.18s;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;
+  background:#fff;transition:.18s}
+.sw.on{background:var(--teal)}
+.sw.on:after{transform:translateX(19px)}
+.btn{padding:10px 18px;border-radius:11px;background:var(--amber);color:#2a1a02;font-size:13.5px;font-weight:600;transition:.16s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.btn.ghost:hover{color:var(--text);border-color:var(--line2)}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:90;opacity:0;
+  pointer-events:none;transition:.24s;padding:11px 20px;border-radius:12px;background:var(--card);
+  border:1px solid var(--line2);box-shadow:var(--shadow);font-size:13.5px;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:rgba(255,122,133,.5);color:var(--rose)}
+#toast.ok{border-color:rgba(61,220,151,.45)}
+.hidden{display:none !important}
+.foot{text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px;line-height:1.8}
+@media (max-width:600px){
+  .wrap{padding:14px 13px 104px}
+  .hero{padding:20px 17px 16px}
+  .deck{padding:15px 16px}
+  .brand p{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div>
+        <h1>每日一句英语</h1>
+        <p>One Sentence a Day · American English</p>
+      </div>
+    </div>
+    <div class="chip" id="dateChip">—</div>
+    <div class="chip fire" id="streakChip">🔥 连续 <b>0</b> 天</div>
+    <button class="iconbtn" id="themeBtn" title="切换主题">◐</button>
+    <button class="iconbtn" id="setBtn" title="设置">⚙</button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="on" data-view="today">今日一句</button>
+    <button data-view="all">全部句子</button>
+    <button data-view="fav">我的收藏</button>
+    <button data-view="stats">学习统计</button>
+  </div>
+
+  <!-- ============ TODAY ============ -->
+  <section id="view-today">
+    <div class="card hero">
+      <div class="hero-meta">
+        <span class="tag" id="hTag">行动</span>
+        <span class="daynum" id="hDay">第 1 天 / 共 60 句</span>
+        <button class="star" id="hStar" title="收藏">☆</button>
+      </div>
+      <p class="sentence" id="hEn"></p>
+      <p class="ipa" id="hIpa"></p>
+      <p class="zh" id="hZh"></p>
+      <div class="tip"><b>要点</b><span id="hTip"></span></div>
+      <div class="rowbtns">
+        <button class="mini on" id="btnPhonetic">音标</button>
+        <button class="mini on" id="btnZh">中文</button>
+        <button class="mini" id="btnSelfTest">自测模式</button>
+        <button class="mini" id="btnPrev">← 上一句</button>
+        <button class="mini" id="btnNext">下一句 →</button>
+      </div>
+    </div>
+
+    <div class="card deck">
+      <button class="playbtn" id="playBtn" title="播放美式发音（空格）">▶</button>
+      <div class="deck-info">
+        <div class="t">美式发音 · American English</div>
+        <div class="s" id="deckSub">原生美音音频已内嵌，离线可听</div>
+        <div class="speeds" id="speeds">
+          <button data-rate="0.7">0.7× 慢</button>
+          <button data-rate="0.85">0.85×</button>
+          <button class="on" data-rate="1">1× 原速</button>
+          <button data-rate="1.15">1.15×</button>
+        </div>
+        <div class="speeds" style="margin-top:7px" id="voiceChips"></div>
+      </div>
+      <div class="wave" id="wave"></div>
+    </div>
+
+    <div class="card rec">
+      <div class="rec-head">
+        <h3>跟读录音</h3>
+        <button class="recbtn" id="recBtn"><span id="recIcon">●</span><span id="recLabel">开始录音</span></button>
+        <span class="timer" id="timer">00:00</span>
+        <span class="countdown hidden" id="countdown"></span>
+        <div class="folder" id="folderBox">
+          <span id="folderState">未连接文件夹</span>
+          <button id="pickFolder">选择文件夹</button>
+        </div>
+      </div>
+      <div class="hint" id="recHint">
+        点「开始录音」→ 读完这句 → 再点一次结束，录音会自动存进固定文件夹，并在文件夹里生成一份《跟读记录.csv》索引。
+        想先听标准音，可点上方 ▶；点英文句子里的<b>任意单词</b>，会单独读出那个词。
+        想一步到位，点「跟读模式」自动完成"听 → 倒数 → 录音 → 自动保存"。
+      </div>
+      <div class="rowbtns">
+        <button class="mini" id="btnShadow">跟读模式（听→倒数→自动录音）</button>
+        <button class="mini" id="btnRetry">重录这一句</button>
+        <button class="mini" id="btnOpenRecs">打开录音文件夹</button>
+      </div>
+      <div class="rec-list" id="recList"></div>
+    </div>
+  </section>
+
+  <!-- ============ ALL ============ -->
+  <section id="view-all" class="hidden">
+    <input class="search" id="searchBox" placeholder="搜索英文 / 中文 / 标签，例如 progress 或 坚持">
+    <div class="grid" id="allGrid"></div>
+  </section>
+
+  <!-- ============ FAV ============ -->
+  <section id="view-fav" class="hidden">
+    <div class="grid" id="favGrid"></div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section id="view-stats" class="hidden">
+    <div class="stats">
+      <div class="stat"><div class="v" id="stDays">0</div><div class="l">累计学习天数</div></div>
+      <div class="stat"><div class="v" id="stStreak">0</div><div class="l">当前连续打卡</div></div>
+      <div class="stat"><div class="v" id="stFav">0</div><div class="l">收藏句子</div></div>
+      <div class="stat"><div class="v" id="stRec">0</div><div class="l">跟读录音条数</div></div>
+      <div class="stat"><div class="v" id="stTotal">60</div><div class="l">语料库总数</div></div>
+    </div>
+    <div class="card" style="padding:20px">
+      <h3 style="margin:0 0 14px;font-size:15px">最近 14 天学习记录</h3>
+      <div id="heat" style="display:grid;grid-template-columns:repeat(14,1fr);gap:7px"></div>
+      <div class="hint" style="margin-top:16px" id="stNote"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    60 句美式发音全部内嵌，离线可用 · 录音保存在你指定的固定文件夹<br>
+    快捷键：空格 播放/暂停 · R 录音 · ←/→ 切换句子 · F 收藏
+  </div>
+</div>
+
+<div class="nav"><div class="nav-inner" id="navInner">
+  <button data-view="today">今日</button>
+  <button data-view="all">全部</button>
+  <button data-view="fav">收藏</button>
+  <button data-view="stats">统计</button>
+</div></div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3 id="setTitle">设置</h3>
+    <div id="setBody"></div>
+    <div class="rowbtns" style="margin-top:18px">
+      <button class="btn" id="setClose">完成</button>
+      <button class="btn ghost" id="setDanger">清空全部本地数据</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<audio id="refAudio" preload="auto"></audio>
+
+<script>
+/* ===================== DATA (injected) ===================== */
+const DATA = {"sentences":[{"id":1,"en":"The best time to plant a tree was twenty years ago. The second best time is now.","zh":"种一棵树最好的时间是二十年前，其次是现在。","ipa":"/ðə bɛst taɪm tə plænt ə triː wəz ˈtwɛnti jɪərz əˈɡoʊ · ðə sɛkənd bɛst taɪm ɪz naʊ/","tip":"美音要点：句尾 was / wəz / iz / naʊ 都读弱读，轻声带过即可。","tag":"行动"},{"id":2,"en":"Small steps every day still take you far.","zh":"每天的一小步，也能带你走得很远。","ipa":"/smɔːl stɛps ˈɛvri deɪ stɪl teɪk juː fɑːr/","tip":"美音要点：far 的 a 是靠后的 /ɑː/（像中文“啊”），嘴角往后拉。","tag":"坚持"},{"id":3,"en":"You don't have to be great to start, but you have to start to be great.","zh":"你不必很厉害才能开始，但你必须开始才能变厉害。","ipa":"/juː doʊnt hæv tə biː ɡreɪt tə stɑːrt, bət juː hæv tə stɑːrt tə biː ɡreɪt/","tip":"用法：两个 have to 形成对称对比，注意第二个 have to 里的 to 弱读成 /tə/。","tag":"心态"},{"id":4,"en":"Discipline is choosing what you want most over what you want right now.","zh":"自律，就是选你最想要的，而不是现在最想要的。","ipa":"/ˈdɪsəplɪn ɪz ˈtʃuːzɪŋ wʌt juː wɑːnt moʊst ˈoʊvər wʌt juː wɑːnt raɪt naʊ/","tip":"美音要点：most / moʊst/ 与 now / naʊ/ 都收在圆唇 /aʊ/ 上，别读成 /ɔː/。","tag":"自律"},{"id":5,"en":"Don't wait for the perfect moment; take the moment and make it perfect.","zh":"别等完美的时刻，抓住此刻，把它变得完美。","ipa":"/doʊnt weɪt fɔːr ðə pərˈfɛkt ˈmoʊmənt; teɪk ðə ˈmoʊmənt ənd meɪk ɪt pərˈfɛkt/","tip":"美音要点：moment 重音在第一音节 /ˈmoʊ-，第二音节弱化成 /mənt/。","tag":"行动"},{"id":6,"en":"The only way out is through.","zh":"唯一的出路，是穿过去。","ipa":"/ði ˈoʊnli weɪ ˈaʊt ɪz θruː/","tip":"美音要点：through 是 /θruː/，词首 th 咬舌送气，不是 /s/ 也不是 /d/。","tag":"突破"},{"id":7,"en":"Every accomplishment starts with the decision to try.","zh":"每一项成就，都始于尝试的决定。","ipa":"/ˈɛvri əˈkɑːmplɪʃmənt stɑːrts wɪð ðə dɪˈsɪʒən tə traɪ/","tip":"用法：accomplishment 重音在第二音节 /ə-ˈkʌmplɪʃmənt/。","tag":"行动"},{"id":8,"en":"Fall seven times, stand up eight.","zh":"跌倒七次，第八次站起来。","ipa":"/fɔːl ˈsɛvn taɪmz, stænd ʌp eɪt/","tip":"美音要点：times 结尾的 /mz/ 要把鼻音收住，不要拖成 /mː/。","tag":"坚持"},{"id":9,"en":"Keep your face always toward the sunshine.","zh":"永远把你的脸朝向阳光。","ipa":"/kiːp jʊr feɪs ˈɔːlweɪz təˈwɔːrð ðə ˈsʌnʃaɪn/","tip":"用法：toward 是美式常用拼写（英式常写 towards）。","tag":"心态"},{"id":10,"en":"It always seems impossible until it's done.","zh":"在做成之前，一切都看似不可能。","ipa":"/ɪt ˈɔːlweɪz siːmz ɪmˈpɑːsəbəl ʌntɪl ɪts dʌn/","tip":"美音要点：until 在美音里常读 /ənˈtɪl/，重音落在 -til。","tag":"心态"},{"id":11,"en":"Your only limit is your mind.","zh":"你唯一的限制，是你的想法。","ipa":"/jʊr ˈoʊnli ˈlɪmɪt ɪz jʊr maɪnd/","tip":"用法：your 在辅音前读 /jʊr/，在元音前读 /jər/。","tag":"心态"},{"id":12,"en":"Start where you are. Use what you have. Do what you can.","zh":"从你所在的地方开始，用你拥有的，做你能做的。","ipa":"/stɑːrt ˈwer jʊr ɑːr · juːs wʌt juː hæv · duː wʌt juː kæn/","tip":"美音要点：句尾 have / hæv/、can / kæn/ 都是轻读弱读。","tag":"行动"},{"id":13,"en":"Do something today that your future self will thank you for.","zh":"今天做点事，让未来的你感谢现在的你。","ipa":"/duː ˈsʌmθɪŋ təˈdeɪ ðæt jʊr ˈfjuːtʃər self wɪl θæŋk juː fɔːr/","tip":"用法：future self 指“未来的自己”，是很地道的表达。","tag":"行动"},{"id":14,"en":"Dream big, start small, act now.","zh":"梦想要大，起步要小，行动要快。","ipa":"/drɛm bɪɡ, stɑːrt smɔːl, ækt naʊ/","tip":"美音要点：big 结尾的 /ɡ/ 不要吞掉，轻轻收尾即可。","tag":"行动"},{"id":15,"en":"Success is the sum of small efforts repeated day in and day out.","zh":"成功，是日复一日的小努力累积而成。","ipa":"/səkˈsɛs ɪz ðə sʌm əv smɔːl ˈɛfərts rɪˈpiːtɪd deɪ ɪn ənd deɪ ˈaʊt/","tip":"美音要点：day in and day out 连读成 /deɪ ɪn ən deɪ ˈaʊt/。","tag":"坚持"},{"id":16,"en":"Believe you can and you're halfway there.","zh":"相信自己能做到，你就已经成功了一半。","ipa":"/bɪˈliːv juː kæn ənd jʊr ˈhæfweɪ ˈðer/","tip":"美音要点：there 在这里是 /ðer/，不要读成 /ðeər/ 或“贼”。","tag":"心态"},{"id":17,"en":"Courage is not the absence of fear; it's acting in spite of it.","zh":"勇气不是没有恐惧，而是尽管恐惧仍然行动。","ipa":"/ˈkɜːrɪdʒ ɪz nɑːt ðə ˈæbsəns əv fɪr; ɪts ˈæktɪŋ ɪn spaɪt əv ɪt/","tip":"美音要点：courage 的 /r/ 在美音中卷舌，别读成“卡瑞吉”。","tag":"突破"},{"id":18,"en":"Success is not final, failure is not fatal; it's the courage to continue that counts.","zh":"成功不是终点，失败不是末日；继续前行的勇气才最要紧。","ipa":"/səkˈsɛs ɪz nɑːt ˈfaɪnəl, ˈfæljər ɪz nɑːt ˈfeɪtəl; ɪts ðə ˈkɜːrɪdʒ tə kənˈtɪnjuː ðæt kaʊnts/","tip":"用法：final / fatal / fatal 对比记忆，两个否定句用 not 平行结构。","tag":"心态"},{"id":19,"en":"You are never too old to set another goal or to dream a new dream.","zh":"你永远不会太老，不能再定一个目标，或做一个新的梦。","ipa":"/juː ɑːr ˈnɛvər tuː oʊld tə sɛt əˈnʌðər ɡoʊl ɔːr tə driːm ə njuː driːm/","tip":"美音要点：old 的 o 读双元音 /oʊ/，别读成 /ɔː/。","tag":"心态"},{"id":20,"en":"Hard work beats talent when talent doesn't work hard.","zh":"当天赋不够努力时，努力就会打败天赋。","ipa":"/hɑːrd wɜːrk biːts ˈtælənt wen ˈtælənt ˈdæzənt wɜːrk hɑːrd/","tip":"美音要点：doesn't 里的 t 几乎不爆破，直接连到后面的 w。","tag":"自律"},{"id":21,"en":"Stay hungry, stay foolish.","zh":"求知若饥，虚心若愚。","ipa":"/steɪ ˈhʌŋɡri, steɪ ˈfʊlɪs/","tip":"美音要点：foolish 的 o 是长音 /uː/，f 咬下唇送气。","tag":"学习"},{"id":22,"en":"If you want to go fast, go alone. If you want to go far, go together.","zh":"想走得快，就一个人走；想走得远，就一起走。","ipa":"/ɪf juː wɑːnt tə ɡoʊ fæst, ɡoʊ əˈloʊn. ɪf juː wɑːnt tə ɡoʊ fɑːr, ɡoʊ təˈɡɛðər/","tip":"美音要点：together 重音在后 /təˈɡɛðər/，别读成 /ˈtʌɡɛðər/。","tag":"坚持"},{"id":23,"en":"Motivation gets you started. Habit keeps you going.","zh":"动机让你开始，习惯让你坚持。","ipa":"/ˌmoʊtɪˈveɪʃən ɡɛts juː ˈstɑːrtɪd. ˈhæbɪt kiːps juː ˈɡoʊɪŋ/","tip":"用法：两个对仗短句，节奏感强，适合朗读练习。","tag":"自律"},{"id":24,"en":"Progress, not perfection.","zh":"追求进步，而不是完美。","ipa":"/ˈprɑːɡrɛs, nɑːt pərˈfɛkʃən/","tip":"美音要点：perfection 的重音在第二音节 /-ˈfɛk-/。","tag":"心态"},{"id":25,"en":"Action is the foundational key to all success.","zh":"行动，是通往一切成功的根本钥匙。","ipa":"/ˈækʃən ɪz ðə faʊnˈdeɪʃənəl kiː tə ɔːl səkˈsɛs/","tip":"用法：foundational = fundamental 的形容词形式，意为“基础的”。","tag":"行动"},{"id":26,"en":"The journey of a thousand miles begins with a single step.","zh":"千里之行，始于足下。","ipa":"/ðə ˈdʒɜːrni əv ə ˈθaʊzənd maɪlz bɪˈɡɪnz wɪð ə ˈsɪŋɡəl stɛp/","tip":"美音要点：thousand 的 th 是清辅音 /θ/，舌尖轻触上齿。","tag":"行动"},{"id":27,"en":"What you do today can improve all your tomorrows.","zh":"你今天所做的事，能改善你所有的明天。","ipa":"/wʌt juː duː təˈdeɪ kæn ɪmˈpruːv ɔːl jʊr təˈmɑːroʊz/","tip":"美音要点：tomorrows 的复数结尾 /z/ 别丢掉。","tag":"行动"},{"id":28,"en":"You don't have to see the whole staircase, just take the first step.","zh":"你不必看清整段楼梯，只要迈出第一步。","ipa":"/juː doʊnt hæv tə siː ðə hoʊl ˈsteɪkeɪs, dʒʌst teɪk ðə fɜːrst stɛp/","tip":"美音要点：staircase 里 s 的音是清晰的 /s/，不是 /z/。","tag":"行动"},{"id":29,"en":"Energy and persistence conquer all things.","zh":"精力与坚持，能征服一切。","ipa":"/ˈɛnərdʒi ənd pərˈsɪstəns ˈkɑːŋkər ɔːl θɪŋz/","tip":"美音要点：conquer 读 /ˈkɑːŋkər/，q 不发音，ng 清晰。","tag":"坚持"},{"id":30,"en":"A year from now you may wish you had started today.","zh":"一年之后，你可能希望自己今天就开始了。","ipa":"/ə jɪr frəm naʊ juː meɪ wɪʃ juː hæd ˈstɑːrtɪd təˈdeɪ/","tip":"用法：wish + 过去式，表示“希望当初……就好了”。","tag":"心态"},{"id":31,"en":"Small wins every day build unstoppable momentum.","zh":"每天的小胜利，积累起不可阻挡的势头。","ipa":"/smɔːl wɪnz ˈɛvri deɪ bɪld ʌnˈstɑːpəbl ˈmoʊməntəm/","tip":"美音要点：unstoppable 重音在 -stop- /ʌnˈstɑːpəbl/。","tag":"坚持"},{"id":32,"en":"The secret of getting ahead is getting started.","zh":"领先的秘诀，就是开始行动。","ipa":"/ðə ˈsiːkrət əv ˈɡɛtɪŋ əˈhɛd ɪz ˈɡɛtɪŋ ˈstɑːrtɪd/","tip":"美音要点：ahead 读 /əˈhɛd/，h 不发音，词尾 d 要收。","tag":"行动"},{"id":33,"en":"Focus is saying no to a hundred good ideas.","zh":"专注，就是对一个百个好主意说“不”。","ipa":"/ˈfoʊkəs ɪz ˈseɪɪŋ noʊ tə ə ˈhʌndrəd ɡʊd aɪˈdiːəz/","tip":"用法：say no to 是“拒绝……”的固定搭配。","tag":"自律"},{"id":34,"en":"You will never always be motivated; you have to learn to be disciplined.","zh":"你不会永远有动力，你必须学会自律。","ipa":"/juː wɪl ˈnɛvər ˈɔːlweɪz biː ˈmoʊtɪveɪtɪd; juː hæv tə lɜːrn tə biː dɪsəplɪnd/","tip":"美音要点：discipline 的 s 读 /s/，不是 /z/。","tag":"自律"},{"id":35,"en":"Comparison is the thief of joy.","zh":"比较，是快乐的窃贼。","ipa":"/kəmˈpærɪsən ɪz ðə θiːf əv dʒɔɪ/","tip":"美音要点：thief 读 /θiːf/，th 清辅音 + 长音 i。","tag":"心态"},{"id":36,"en":"The distance between dreams and reality is called discipline.","zh":"梦想与现实之间的距离，叫做自律。","ipa":"/ðə ˈdɪstəns bɪˈtwiːn driːmz ənd riˈæləti ɪz kɔːld dɪˈsəplɪn/","tip":"美音要点：between 重音在中间 /bɪˈtwiːn/。","tag":"自律"},{"id":37,"en":"Done is better than perfect.","zh":"完成，好过完美。","ipa":"/dʌn ɪz ˈbɛtər ðæn pərˈfɛkt/","tip":"用法：比较级 than 前面的形容词要加重语气。","tag":"心态"},{"id":38,"en":"Great things are done by a series of small things brought together.","zh":"伟大的事，由一连串小事汇聚而成。","ipa":"/ɡreɪt θɪŋz ɑːr dʌn baɪ ə ˈsɪriːz əv smɔːl θɪŋz brɔːt ˈtəɡɛðər/","tip":"美音要点：series 读 /ˈsɪriːz/，s 结尾读 /z/。","tag":"坚持"},{"id":39,"en":"When you want to succeed as bad as you want to breathe, then you will succeed.","zh":"当你像渴望呼吸那样渴望成功时，你就会成功。","ipa":"/wen juː wɑːnt tə səkˈsiːd əz bæd əz juː wɑːnt tə briːð, ðen juː wɪl səkˈsiːd/","tip":"美音要点：breath 读 /briːð/，breathe 是 /briːðz/，多一个 /z/。","tag":"突破"},{"id":40,"en":"Doubt kills more dreams than failure ever will.","zh":"扼杀梦想的元凶是怀疑，而失败从未做到。","ipa":"/daʊt kɪlz mɔːr driːmz ðæn ˈfæljər ˈɛvər wɪl/","tip":"美音要点：kills 的 l 是暗 l（不顶舌尖），wills 里的 l 才顶舌尖。","tag":"心态"},{"id":41,"en":"The sun will rise and we will try again.","zh":"太阳会升起，我们再来一次。","ipa":"/ðə sʌn wɪl raɪz ənd wiː wɪl traɪ əˈɡen/","tip":"美音要点：rise 与 rice 同音；rise 里的 s 是清音 /s/。","tag":"坚持"},{"id":42,"en":"One day or day one. You decide.","zh":"“总有一天”，还是“第一天”，由你决定。","ipa":"/wʌn deɪ ɔːr deɪ wʌn. juː dɪˈsaɪd/","tip":"用法：两个短语只差词序，意思天差地别，很妙的表达。","tag":"心态"},{"id":43,"en":"Be patient with yourself. Nothing in bloom blooms all year.","zh":"对自己耐心些。没有哪朵花全年盛开。","ipa":"/biː ˈpeɪʃənt wɪð jʊrˈself. ˈnʌθɪŋ ɪn bluːm bluːmz ɔːl jɪr/","tip":"美音要点：bloom 的双元音是 /uː/，嘴唇要撅起来。","tag":"心态"},{"id":44,"en":"Turn your wounds into wisdom.","zh":"把你的伤口，变成智慧。","ipa":"/tɜːrn jʊr woʊmdz ˈɪntuː ˈwɪzdəm/","tip":"美音要点：wounds 读 /wuːndz/，w 不发音。","tag":"突破"},{"id":45,"en":"You are allowed to be both a masterpiece and a work in progress.","zh":"你可以既是杰作，也仍在完成之中。","ipa":"/juː ɑːr əˈlaʊd tə biː boʊθ ə ˈmæstərpiːs ənd ə wɜːrk ɪn ˈprɑːɡrɛs/","tip":"用法：a work in progress = 还在进行中的作品，日常口语非常常用。","tag":"心态"},{"id":46,"en":"The expert in anything was once a beginner.","zh":"任何领域的高手，都曾经是新手。","ipa":"/ði ˈɛkspərt ɪn ˈɛniθɪŋ wəz wʌns ə ˈbɪɡɪnər/","tip":"美音要点：anything 重音在前 /ˈɛni-/，美音比英音更靠前。","tag":"学习"},{"id":47,"en":"If you want to be interesting, be interested.","zh":"想变得有趣，先对世界感兴趣。","ipa":"/ɪf juː wɑːnt tə biː ˈɪntrəstɪŋ, biː ɪnˈtɛstɪd/","tip":"用法：interesting / interested 的 -ed 区别，一句话讲清。","tag":"学习"},{"id":48,"en":"Consistency beats intensity every time.","zh":"持续性，永远胜过爆发力。","ipa":"/kənˈsɪstənsi biːts ɪnˈtɛnsəti ˈɛvri taɪm/","tip":"美音要点：consistency 中间的 -sis- 读 /sɪs/，s 是清音。","tag":"坚持"},{"id":49,"en":"Nothing will work unless you do.","zh":"除非你动起来，否则一切都不会奏效。","ipa":"/ˈnʌθɪŋ wɪl wɜːrk ʌnˈlɛs juː duː/","tip":"美音要点：unless 中的 s 是浊音 /z/，与 finish 同类。","tag":"行动"},{"id":50,"en":"Let your actions speak louder than your words.","zh":"让你的行动，比言语更有力。","ipa":"/let jʊr ˈækʃənz spiːk ˈlaʊdər ðæn jʊr wɜːrdz/","tip":"美音要点：speak 里的 /p/ 不爆破，听起来像 /b/。","tag":"心态"},{"id":51,"en":"Victory loves preparation.","zh":"胜利偏爱准备。","ipa":"/ˈvɪktəri lʌvz ˌprɛpəˈreɪʃən/","tip":"用法：英语里常把抽象概念拟人化，读起来更有节奏。","tag":"自律"},{"id":52,"en":"The best investment you can make is in yourself.","zh":"你能做的最好的投资，是投资自己。","ipa":"/ðə bɛst ɪnˈvɛstmənt juː kæn meɪk ɪz ɪn jʊrˈself/","tip":"美音要点：make it 里的 t 常读成快速闪音 /ɾ/。","tag":"学习"},{"id":53,"en":"Kindness is a language which the deaf can hear and the blind can see.","zh":"善意是一种语言，聋者能听见，盲者能看见。","ipa":"/ˈkaɪndnəs ɪz ə ˈlæŋɡwɪdʒ wɪtʃ ðə dɛf kæn hɪr ənd ðə blaɪnd kæn siː/","tip":"用法：which 引导定语从句，从句里可以再套从句。","tag":"心态"},{"id":54,"en":"The harder you climb, the more beautiful the view.","zh":"你爬得越高，风景越美。","ipa":"/ðə ˈhɑːrdər juː klaɪm, ðə mɔːr bjuːˈtɪfəl ðə vjuː/","tip":"美音要点：view 读 /vjuː/，w 不发音，长音收干净。","tag":"突破"},{"id":55,"en":"Your future is created by what you do today, not tomorrow.","zh":"你的未来，由今天的行动创造，而不是明天。","ipa":"/jʊr ˈfjuːtʃər ɪz kriˈeɪtɪd baɪ wʌt juː duː təˈdeɪ, nɑːt təˈmɑːroʊ/","tip":"用法：by + doing 表示“通过……的方式”。","tag":"行动"},{"id":56,"en":"Growth is never by mere chance; it is the result of forces working together.","zh":"成长绝非偶然，而是各种力量共同作用的结果。","ipa":"/ɡroʊθ ɪz ˈnɛvər baɪ mɪr tʃæns; ɪt ɪz ðə rɪˈzʌlt əv ˈfɔːrsɪz ˈwɜːrkɪŋ təˈɡɛðər/","tip":"美音要点：chance 里的 /tʃ/ 是清辅音加阻滞，不要读成 /ʃ/。","tag":"心态"},{"id":57,"en":"Dream it, believe it, build it, live it.","zh":"梦想它，相信它，打造它，活出它。","ipa":"/drɛm ɪt, bɪˈliːv ɪt, bɪld ɪt, lɪv ɪt/","tip":"美音要点：四个句子结构完全平行，是最上口的记忆法。","tag":"行动"},{"id":58,"en":"Slow progress is still progress.","zh":"缓慢的进步，依然是进步。","ipa":"/sloʊ ˈprɑːɡrɛs ɪz stɪl ˈprɑːɡrɛs/","tip":"美音要点：progress 重音在第一音节 /ˈprɑ-/。","tag":"坚持"},{"id":59,"en":"You've got this. Just start.","zh":"你能行的，开始就好。","ipa":"/juːv ɡɑːt ðɪs. dʒʌst stɑːrt/","tip":"用法：You've got this 是英语里最常用的鼓励语，口语高频。","tag":"鼓励"},{"id":60,"en":"Speak English out loud every day until it feels natural.","zh":"每天把英语大声说出来，直到它变得自然。","ipa":"/spiːk ˈɪŋɡlɪʃ aʊt laʊd ˈɛvri deɪ ʌntɪl ɪt fiːlz ˈnætʃərəl/","tip":"学习法：出声练习是口语进步最快的方法，每日一句就能做到。","tag":"学习"}],"voices":[{"key":"v1","name":"稳重男声","desc":"沉稳有力，最适合跟读模仿"},{"key":"v2","name":"优雅女声","desc":"清晰柔和，语速从容"},{"key":"v3","name":"勤奋男声","desc":"亲切自然，像邻家老师"},{"key":"v4","name":"温柔男声","desc":"温和舒缓，适合放松听力"},{"key":"v5","name":"轻声女声","desc":"轻声细语，适合睡前听"}]};
+const AUDIO = __AUDIO_DICT__;
+
+/* ===================== utils ===================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem('edk_'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('edk_'+k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem('edk_'+k); } catch(e){} }
+};
+function toast(msg, kind=''){
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'on '+kind;
+  clearTimeout(t._tm); t._tm = setTimeout(()=>{ t.className = ''; }, 2600);
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+function todayKey(d){ d = d||new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function fmtDur(sec){ sec = Math.max(0, Math.round(sec||0)); return pad(Math.floor(sec/60))+':'+pad(sec%60); }
+
+/* ===================== state ===================== */
+const SENT = DATA.sentences;
+const ANCHOR = new Date(2026, 11, 20); // 2026-12-20 = 第 1 天
+const state = {
+  view: 'today',
+  cur: 0,
+  favs: LS.get('favs', []),
+  days: LS.get('days', []),          // ['2026-12-20', ...]
+  streak: LS.get('streak', 0),
+  lastDay: LS.get('lastDay', ''),
+  rate: 1,
+  showPhonetic: LS.get('phonetic', true),
+  showZh: LS.get('zh', true),
+  selfTest: false,
+  recs: LS.get('recs', []),
+  ttsVoice: LS.get('ttsVoice', ''),
+  shadowMode: LS.get('shadowMode', true),
+  folderName: LS.get('folderName', ''),
+};
+function saveState(){
+  LS.set('favs', state.favs); LS.set('days', state.days); LS.set('streak', state.streak);
+  LS.set('lastDay', state.lastDay); LS.set('recs', state.recs); LS.set('ttsVoice', state.ttsVoice);
+  LS.set('phonetic', state.showPhonetic); LS.set('zh', state.showZh); LS.set('shadowMode', state.shadowMode);
+  LS.set('folderName', state.folderName);
+}
+
+/* ===================== daily pick ===================== */
+function dayIndexFromAnchor(){
+  const now = new Date(); now.setHours(0,0,0,0);
+  const a = new Date(ANCHOR); a.setHours(0,0,0,0);
+  return Math.floor((now - a) / 86400000);
+}
+function dailyIndex(){ const d = dayIndexFromAnchor(); return ((d % SENT.length) + SENT.length) % SENT.length; }
+function checkIn(){
+  const key = todayKey();
+  if (state.lastDay === key) return;
+  const y = new Date(); y.setDate(y.getDate()-1);
+  state.streak = (state.lastDay === todayKey(y)) ? state.streak + 1 : 1;
+  state.lastDay = key;
+  if (!state.days.includes(key)) state.days.push(key);
+  saveState();
+  renderStats();
+}
+
+/* ===================== IndexedDB (存文件夹句柄 / 录音) ===================== */
+let dbp = null;
+function db(){
+  if (dbp) return dbp;
+  dbp = new Promise((res, rej)=>{
+    if (!window.indexedDB) return rej(new Error('IndexedDB 不可用'));
+    const r = indexedDB.open('english_daily_db', 1);
+    r.onupgradeneeded = ()=>{ const d=r.result; if(!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); };
+    r.onsuccess = ()=>res(r.result);
+    r.onerror = ()=>rej(r.error);
+  }).catch(e=>{ dbp=null; throw e; });
+  return dbp;
+}
+async function idbSet(k,v){ const d=await db(); return new Promise((res,rej)=>{ const tx=d.transaction('kv','readwrite');
+  tx.objectStore('kv').put(v,k); tx.oncomplete=()=>res(true); tx.onerror=()=>rej(tx.error); }); }
+async function idbGet(k){ const d=await db(); return new Promise((res,rej)=>{ const tx=d.transaction('kv','readonly');
+  const q=tx.objectStore('kv').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
+
+/* ===================== 文件夹（固定录音目录） ===================== */
+let dirHandle = null;
+const hasFSA = typeof window.showDirectoryPicker === 'function';
+
+async function initFolder(){
+  if (!hasFSA){ $('#folderState').textContent = '当前浏览器不支持直接写文件夹，将改为下载保存'; $('#pickFolder').textContent='知道了'; $('#pickFolder').disabled=true; return; }
+  try {
+    const h = await idbGet('dirHandle');
+    if (h){
+      dirHandle = h;
+      const perm = await dirHandle.queryPermission({mode:'readwrite'});
+      setFolderUI(h.name, perm === 'granted');
+    }
+  } catch(e){ /* file:// 下 IndexedDB 可能不可用 */ }
+}
+async function pickFolder(){
+  if (!hasFSA) return toast('此浏览器不支持直接写入文件夹', 'err');
+  try {
+    dirHandle = await window.showDirectoryPicker({ id:'en-shadow', mode:'readwrite', startIn:'documents' });
+    try { await idbSet('dirHandle', dirHandle); } catch(e){}
+    setFolderUI(dirHandle.name, true);
+    toast('已连接文件夹：'+dirHandle.name, 'ok');
+  } catch(e){
+    if (e && e.name === 'AbortError') return;
+    if (e && (e.name === 'SecurityError' || /SecurityError|not allowed/i.test(String(e.message||'')))){
+      return toast('浏览器不允许从本地文件直接选文件夹。请改用「启动每日一句英语.cmd」打开，录音就能直接存进固定文件夹', 'err');
+    }
+    toast('选择文件夹失败：'+(e.message||e), 'err');
+  }
+}
+function setFolderUI(name, connected){
+  state.folderName = name || ''; saveState();
+  $('#folderState').innerHTML = connected
+    ? '保存到：<b>'+name+'</b>'
+    : '已记住文件夹 <b>'+name+'</b>，下次点保存时授权';
+  $('#pickFolder').textContent = connected ? '更换' : '选择文件夹';
+}
+async function ensurePerm(){
+  if (!dirHandle) return false;
+  const o = {mode:'readwrite'};
+  if ((await dirHandle.queryPermission(o)) === 'granted') return true;
+  if ((await dirHandle.requestPermission(o)) === 'granted') return true;
+  return false;
+}
+async function writeFileToFolder(name, blob, folder){
+  const fh = await folder.getFileHandle(name, {create:true});
+  const w = await fh.createWritable();
+  await w.write(blob); await w.close();
+}
+
+/* ---- 本地服务模式：服务器直接把文件写进固定文件夹，无需每次授权 ---- */
+let serverMode = false, serverFolder = '';
+async function checkServer(){
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const r = await fetch('/api/health', {cache:'no-store'});
+    if (!r.ok) return false;
+    const j = await r.json();
+    serverMode = true; serverFolder = j.folder || '';
+    setFolderUI(serverFolder, true);
+    $('#pickFolder').textContent = '更换';
+    return true;
+  } catch(e){ return false; }
+}
+async function apiSave(filename, blob, meta){
+  const r = await fetch('/api/save', {
+    method:'POST',
+    headers: { 'X-Filename': encodeURIComponent(filename), 'X-Meta': encodeURIComponent(JSON.stringify(meta||{})) },
+    body: blob
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.json();
+}
+async function appendCsv(folder, row){
+  const name = '跟读记录.csv';
+  const fh = await folder.getFileHandle(name, {create:true});
+  let existing = '';
+  try { existing = await (await fh.getFile()).text(); } catch(e){}
+  if (!existing) existing = '日期,句子编号,英文,中文,录音时长(秒),节奏对比,文件名\n';
+  const csv = row.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',');
+  await writeFileToFolder(name, new Blob([existing + csv + '\n'], {type:'text/csv;charset=utf-8'}), folder);
+}
+
+/* ===================== 音频（多音色美音） ===================== */
+const VOICES = (DATA.voices && DATA.voices.length) ? DATA.voices : [{key:'v1', name:'默认音色', desc:''}];
+const DEFAULT_VOICE = VOICES[0].key;
+let currentVoice = LS.get('voice', DEFAULT_VOICE);
+if (!VOICES.some(v=>v.key===currentVoice)) currentVoice = DEFAULT_VOICE;
+
+const audioCache = {};
+function blobUrl(id){
+  if (!audioCache[id]){
+    const b64 = AUDIO[id];
+    if (!b64) return null;
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    audioCache[id] = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+  }
+  return audioCache[id];
+}
+function audioUrl(sid){
+  // 通过 http(s) 打开（本地服务或任意静态网址）：直接用同目录 audio/ 下的文件
+  if (/^https?:$/.test(location.protocol)) return 'audio/' + currentVoice + '/s' + String(sid).padStart(3,'0') + '.mp3';
+  // 本地文件方式打开：只有默认音色内嵌
+  if (currentVoice === DEFAULT_VOICE) return blobUrl(sid);
+  return null;
+}
+function renderVoices(){
+  const el = $('#voiceChips');
+  el.innerHTML = VOICES.map(v => `<button data-v="${v.key}" class="${v.key===currentVoice?'on':''}" title="${v.desc||''}">${v.name}</button>`).join('')
+    + `<button data-v="__random" title="随机换一个朗读者">🎲 随机</button>`;
+  $$('#voiceChips button').forEach(b=>b.addEventListener('click', ()=>{
+    if (b.dataset.v === '__random'){
+      const others = VOICES.filter(v=>v.key!==currentVoice);
+      currentVoice = others[Math.floor(Math.random()*others.length)].key;
+    } else currentVoice = b.dataset.v;
+    LS.set('voice', currentVoice); renderVoices();
+    toast('朗读音色：' + (VOICES.find(v=>v.key===currentVoice)||{name:currentVoice}).name, 'ok');
+    if (playing) playCurrent(state.rate);
+  }));
+}
+const refAudio = $('#refAudio');
+let playing = false;
+function renderWave(active){
+  const w = $('#wave');
+  if (!w.children.length){
+    for (let i=0;i<42;i++) w.appendChild(document.createElement('i'));
+  }
+  Array.from(w.children).forEach((el,i)=>{
+    const h = active ? (12 + Math.abs(Math.sin(i*0.7 + Date.now()/160))*28) : (6 + (i%5)*3);
+    el.style.height = h+'px';
+  });
+}
+let waveTimer = null;
+function startWave(){ clearInterval(waveTimer); waveTimer = setInterval(()=>renderWave(true), 90); }
+function stopWave(){ clearInterval(waveTimer); renderWave(false); }
+function playCurrent(rate){
+  const s = SENT[state.cur];
+  let url = audioUrl(s.id);
+  if (!url){
+    if (currentVoice !== DEFAULT_VOICE){
+      currentVoice = DEFAULT_VOICE; LS.set('voice', currentVoice); renderVoices();
+      toast('该音色需用「启动每日一句英语.cmd」打开才能听，已切回默认音色', 'ok');
+      url = audioUrl(s.id);
+    } else return speakFallback(s.en);
+  }
+  fallbackTried = false;
+  if (refAudio.src !== url) refAudio.src = url;
+  refAudio.playbackRate = rate || state.rate;
+  try { refAudio.preservesPitch = true; } catch(e){}
+  refAudio.play().then(()=>{ playing = true; $('#playBtn').classList.add('playing'); $('#playBtn').textContent='❚❚'; startWave(); })
+    .catch(()=>{ if (!fallbackToDefault()) toast('音频播放失败，试试点单词听发音','err'); });
+  checkIn();
+}
+let fallbackTried = false;
+/* 当前音色音频不可用时，回落到默认音色（离线内嵌）继续播 */
+function fallbackToDefault(){
+  if (fallbackTried) return false;
+  fallbackTried = true;
+  const b = blobUrl(SENT[state.cur].id);
+  if (!b) return false;
+  if (currentVoice !== DEFAULT_VOICE){
+    currentVoice = DEFAULT_VOICE; LS.set('voice', currentVoice); renderVoices(); updateDeckSub();
+    toast('该音色暂时听不到，已切回「' + (VOICES[0].name || '默认音色') + '」', 'ok');
+  }
+  refAudio.src = b; refAudio.playbackRate = state.rate;
+  refAudio.play().then(()=>{ playing = true; $('#playBtn').classList.add('playing'); $('#playBtn').textContent='❚❚'; startWave(); }).catch(()=>{});
+  return true;
+}
+refAudio.onended = ()=>{ playing=false; $('#playBtn').classList.remove('playing'); $('#playBtn').textContent='▶'; stopWave(); };
+refAudio.onerror = ()=>{
+  playing=false; stopWave();
+  if (!fallbackToDefault()) speakFallback(SENT[state.cur].en);
+};
+function togglePlay(){ if (playing && !refAudio.paused){ refAudio.pause(); playing=false; $('#playBtn').classList.remove('playing'); $('#playBtn').textContent='▶'; stopWave(); } else playCurrent(); }
+
+/* ===================== 浏览器 TTS 兜底 / 点词发音 ===================== */
+function pickTTSVoice(){
+  if (!window.speechSynthesis) return null;
+  let vs = speechSynthesis.getVoices();
+  if (!vs.length) return null;
+  const enUS = vs.filter(v => /en[-_]US/i.test(v.lang) || v.lang === 'en-US');
+  const pref = ['google us english','microsoft aria','microsoft sonia','microsoft zira','microsoft david','microsoft mark','samantha','alex','ava','jenny','aria','natural'];
+  for (const p of pref){
+    const hit = enUS.find(v => (v.name||'').toLowerCase().includes(p));
+    if (hit) return hit;
+  }
+  return enUS[0] || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+function speakFallback(text){
+  if (!window.speechSynthesis) return toast('本机没有可用的英文语音', 'err');
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickTTSVoice();
+  if (v){ u.voice = v; u.lang = v.lang; }
+  else u.lang = 'en-US';
+  u.rate = 0.92; u.pitch = 1;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  toast('使用系统语音朗读'+(v? '（'+v.name+'）':''), 'ok');
+}
+function speakWord(w){
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(w);
+  const v = pickTTSVoice(); if (v){ u.voice=v; u.lang=v.lang; } else u.lang='en-US';
+  u.rate = 0.85;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ===================== 录音 ===================== */
+let mediaRec = null, chunks = [], recStart = 0, recTimer = null, recBlob = null, recMime = '';
+const SHADOW_MAX = 25;
+function pickMime(){
+  const cands = ['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  for (const c of cands){ try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(c)) return c; } catch(e){} }
+  return '';
+}
+async function startRecording(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('此环境无法录音（需用 Chrome/Edge 打开并允许麦克风）','err');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}}); }
+  catch(e){ return toast('麦克风被拒绝或不可用：'+(e.name||e.message), 'err'); }
+  recMime = pickMime();
+  try { mediaRec = new MediaRecorder(stream, recMime ? {mimeType:recMime} : undefined); }
+  catch(e){ mediaRec = new MediaRecorder(stream); recMime = mediaRec.mimeType || 'audio/webm'; }
+  chunks = [];
+  mediaRec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mediaRec.onstop = async () => {
+    clearInterval(recTimer);
+    stream.getTracks().forEach(t=>t.stop());
+    const type = mediaRec.mimeType || recMime || 'audio/webm';
+    recBlob = new Blob(chunks, {type});
+    const dur = (Date.now()-recStart)/1000;
+    $('#recLabel').textContent = '开始录音';
+    $('#recIcon').textContent = '●';
+    $('#recBtn').classList.remove('recording');
+    $('#timer').textContent = '00:00';
+    try { await saveRecording(dur); }
+    catch(e){ console.error(e); toast('保存录音时出错：'+(e.message||e), 'err'); }
+  };
+  mediaRec.start();
+  recStart = Date.now();
+  $('#recBtn').classList.add('recording');
+  $('#recLabel').textContent = '结束录音';
+  $('#recIcon').textContent = '■';
+  recTimer = setInterval(()=>{
+    $('#timer').textContent = fmtDur((Date.now()-recStart)/1000);
+    if ((Date.now()-recStart)/1000 > SHADOW_MAX) stopRecording();
+  }, 200);
+}
+function stopRecording(){ if (mediaRec && mediaRec.state !== 'inactive'){ mediaRec.stop(); $('#timer').textContent='00:00'; } }
+function ext(){ return (recBlob && /mp4/i.test(recBlob.type)) ? 'mp4' : 'webm'; }
+async function saveRecording(dur){
+  if (!recBlob || recBlob.size < 500) return toast('录音太短，没存下来，请再试一次', 'err');
+  const s = SENT[state.cur];
+  const stamp = todayKey().replace(/-/g,'');
+  const fname = stamp + '-' + String(s.id).padStart(3,'0') + '-跟读.' + ext();
+  const refDur = await refDuration();
+  const cmp = rhythmCompare(dur, refDur);
+  const recId = Date.now();
+  let savedTo = '本地缓存', saved = false;
+
+  // 1) 服务器模式：直接写进固定文件夹
+  if (serverMode){
+    try {
+      const j = await apiSave(fname, recBlob, {date:todayKey(), sid:s.id, en:s.en, zh:s.zh, dur:+dur.toFixed(1), cmp});
+      savedTo = (j.folder || serverFolder) + '/' + fname; saved = true;
+      toast('已保存到 ' + savedTo, 'ok');
+    } catch(e){
+      toast('服务器保存失败：'+(e.message||e), 'err');
+    }
+  }
+  // 2) 文件夹授权模式
+  if (!saved && dirHandle){
+    try {
+      if (await ensurePerm()){
+        await writeFileToFolder(fname, recBlob, dirHandle);
+        await appendCsv(dirHandle, [todayKey(), s.id, s.en, s.zh, dur.toFixed(1), cmp, fname]);
+        savedTo = dirHandle.name + '/' + fname; saved = true;
+        toast('已保存到 ' + savedTo, 'ok');
+      }
+    } catch(e){ toast('写入文件夹失败：'+(e.message||e), 'err'); }
+  }
+  // 3) 兜底：直接下载
+  if (!saved){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(recBlob); a.download = fname; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    savedTo = '下载目录/' + fname;
+    toast('已下载到浏览器下载目录', 'ok');
+  }
+  try { await idbSet('rec_blob_'+recId, recBlob); } catch(e){}
+  state.recs.unshift({ id: recId, sid: s.id, en: s.en, zh: s.zh, date: todayKey(), dur: +dur.toFixed(1), file: fname, savedTo, saved, cmp });
+  state.recs = state.recs.slice(0, 200);
+  saveState();
+  renderRecs(); renderStats();
+  checkIn();
+}
+async function refDuration(){
+  const s = SENT[state.cur];
+  const url = audioUrl(s.id);
+  if (!url) return 0;
+  return new Promise(res=>{
+    const a = new Audio(url);
+    a.preload='metadata';
+    a.onloadedmetadata = ()=>res(a.duration||0);
+    a.onerror = ()=>res(0);
+    setTimeout(()=>res(0), 2500);
+  });
+}
+function rhythmCompare(userDur, refDur){
+  if (!refDur || !userDur) return '—';
+  const r = userDur / refDur;
+  if (Math.abs(r-1) <= 0.18) return '节奏接近';
+  if (r < 1) return '偏快 ' + Math.round((1-r)*100) + '%';
+  return '偏慢 ' + Math.round((r-1)*100) + '%';
+}
+
+/* ===================== 跟读模式（听→倒数→录音→自动保存） ===================== */
+let shadowTimers = [];
+function clearShadow(){ shadowTimers.forEach(t=>clearTimeout(t)); shadowTimers=[]; $('#countdown').classList.add('hidden'); }
+function shadowMode(){
+  clearShadow();
+  const s = SENT[state.cur];
+  toast('先听标准发音，然后跟读');
+  playCurrent(0.85);
+  const waitForAudio = ()=>{
+    shadowTimers.push(setTimeout(()=>{
+      let n = 3;
+      const cd = $('#countdown'); cd.classList.remove('hidden');
+      const tick = ()=>{
+        if (n === 0){ cd.textContent='开始！'; shadowTimers.push(setTimeout(()=>{ cd.classList.add('hidden'); startRecording(); }, 600)); return; }
+        cd.textContent = n + ' …';
+        n--; shadowTimers.push(setTimeout(tick, 800));
+      };
+      tick();
+    }, 100));
+  };
+  if (refAudio.src === audioUrl(s.id) && !refAudio.paused){
+    refAudio.onended = ()=>{ refAudio.onended = ()=>{ playing=false; $('#playBtn').classList.remove('playing'); $('#playBtn').textContent='▶'; stopWave(); }; waitForAudio(); };
+  } else { waitForAudio(); }
+}
+
+/* ===================== 渲染 ===================== */
+function renderSentence(){
+  const s = SENT[state.cur];
+  $('#hTag').textContent = s.tag;
+  const dayNo = dayIndexFromAnchor() + 1;
+  $('#hDay').textContent = '第 ' + dayNo + ' 天 · 第 ' + (state.cur+1) + ' 句 / 共 ' + SENT.length + ' 句';
+  $('#hEn').innerHTML = s.en.split(/(\s+)/).map(t => t.trim() ? '<span class="w">'+t.replace(/</g,'&lt;')+'</span>' : t).join('');
+  $$('#hEn .w').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      $$('#hEn .w').forEach(x=>x.classList.remove('playing'));
+      el.classList.add('playing');
+      speakWord(el.textContent);
+      setTimeout(()=>el.classList.remove('playing'), 900);
+    });
+  });
+  $('#hIpa').textContent = s.ipa;
+  $('#hZh').textContent = s.zh;
+  $('#hTip').textContent = s.tip;
+  $('#hStar').textContent = state.favs.includes(s.id) ? '★' : '☆';
+  $('#hStar').classList.toggle('on', state.favs.includes(s.id));
+  $('#hIpa').classList.toggle('hidden', !state.showPhonetic);
+  $('#hZh').classList.toggle('hidden', !state.showZh || state.selfTest);
+  $('#btnPhonetic').classList.toggle('on', state.showPhonetic);
+  $('#btnZh').classList.toggle('on', state.showZh);
+  $('#btnSelfTest').classList.toggle('on', state.selfTest);
+  refAudio.pause(); refAudio.removeAttribute('src'); playing=false;
+  $('#playBtn').classList.remove('playing'); $('#playBtn').textContent='▶'; stopWave();
+}
+function renderGrid(el, list){
+  el.innerHTML = '';
+  if (!list.length){ el.innerHTML = '<div class="empty" style="grid-column:1/-1">还没有内容，去「今日一句」学习第一句吧</div>'; return; }
+  list.forEach(s=>{
+    const d = document.createElement('div');
+    d.className = 'item' + (s.id === SENT[state.cur].id ? ' cur' : '');
+    d.innerHTML = '<div class="n"><span>#'+s.id+'</span><span class="tag v" style="font-size:10.5px;padding:2px 8px">'+s.tag+'</span></div>'
+      + '<div class="e">'+s.en.replace(/</g,'&lt;')+'</div>'
+      + '<div class="z">'+s.zh.replace(/</g,'&lt;')+'</div>'
+      + (state.favs.includes(s.id) ? '<div class="badge">★</div>' : '');
+    d.addEventListener('click', ()=>{ state.cur = s.id-1; switchView('today'); renderSentence(); });
+    el.appendChild(d);
+  });
+}
+function renderRecs(){
+  const el = $('#recList'); el.innerHTML = '';
+  const list = state.recs.slice(0,12);
+  if (!list.length){ el.innerHTML = '<div class="hint">还没有跟读录音。读完一句就录一条，录音会自动存到固定文件夹。</div>'; return; }
+  list.forEach(r=>{
+    const d = document.createElement('div');
+    d.className='rec-item';
+    d.innerHTML = '<div class="txt"><b>#'+r.sid+'</b> '+String(r.en).replace(/</g,'&lt;')+'</div>'
+      + '<span class="pill '+(r.saved?'':'warn')+'">'+r.saved?'已存文件夹':'已下载'+(r.dur?' · '+r.dur+'s':'')+'</span>'
+      + '<button class="mini" data-play="'+r.id+'">▶ 我的录音</button>'
+      + '<button class="mini" data-cmp="'+r.id+'">原音→我的</button>'
+      + '<button class="mini" data-id="'+r.id+'">重存</button>';
+    el.appendChild(d);
+  });
+  $$('#recList .mini').forEach(b=>{
+    if (b.dataset.play || b.dataset.cmp){
+      const rid = b.dataset.play || b.dataset.cmp;
+      b.addEventListener('click', async ()=>{
+        const r = state.recs.find(x=>x.id == rid); if (!r) return;
+        const blob = await idbGet('rec_blob_'+r.id);
+        if (!blob) return toast('本地缓存里没有这条录音', 'err');
+        const u = URL.createObjectURL(blob);
+        const a = new Audio(u);
+        a.onended = ()=>URL.revokeObjectURL(u);
+        if (b.dataset.cmp){
+          const s = SENT.find(x=>x.id===r.sid);
+          const ref = audioUrl(s.id);
+          const playMine = ()=>{ a.play().catch(()=>toast('回放失败','err')); };
+          if (ref){ const ra = new Audio(ref); ra.onended = playMine; ra.play().catch(()=>playMine()); }
+          else playMine();
+          toast('先听原音，再听你的录音', 'ok');
+        } else {
+          a.play().catch(()=>toast('回放失败','err'));
+        }
+      });
+      return;
+    }
+    b.addEventListener('click', async ()=>{
+    const r = state.recs.find(x=>x.id == b.dataset.id); if (!r) return;
+    const blob = await idbGet('rec_blob_'+r.id);
+    if (!blob) return toast('本地缓存里没有这条录音', 'err');
+    if (!dirHandle) return toast('请先选择录音文件夹', 'err');
+    if (!await ensurePerm()) return toast('没有写入权限', 'err');
+    try {
+      await writeFileToFolder(r.file, blob, dirHandle);
+      r.saved = true; r.savedTo = dirHandle.name+'/'+r.file; saveState(); renderRecs();
+      toast('已保存到 '+r.savedTo, 'ok');
+    } catch(e){ toast('保存失败：'+(e.message||e), 'err'); }
+    });
+  });
+}
+function renderStats(){
+  $('#stDays').textContent = state.days.length;
+  $('#stStreak').textContent = state.streak;
+  $('#stFav').textContent = state.favs.length;
+  $('#stRec').textContent = state.recs.length;
+  $('#stTotal').textContent = SENT.length;
+  const heat = $('#heat'); heat.innerHTML='';
+  for (let i=13;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = todayKey(d);
+    const on = state.days.includes(k);
+    const el = document.createElement('div');
+    el.style.cssText = 'aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:11px;'
+      + 'background:'+(on?'linear-gradient(145deg,var(--amber2),var(--amber))':'var(--card2)')+';'
+      + 'color:'+(on?'#2a1a02':'var(--dim)')+';border:1px solid '+(on?'transparent':'var(--line)');
+    el.textContent = d.getDate();
+    el.title = k + (on?' 已学习':' 未学习');
+    heat.appendChild(el);
+  }
+  const rate = state.days.length ? Math.round(state.recs.length/Math.max(1,state.days.length)*10)/10 : 0;
+  $('#stNote').innerHTML = '已连续打卡 <b style="color:var(--amber)">'+(state.streak||0)+'</b> 天，累计学习 <b style="color:var(--amber)">'+(state.days.length||0)+'</b> 天，'
+    + '录音 <b style="color:var(--amber)">'+(state.recs.length||0)+'</b> 条。'
+    + (state.days.length ? '平均每天跟读 '+rate+' 条。' : '')
+    + '<br>建议节奏：每天一句、朗读 3 遍、跟读 1 遍。坚持 30 天，这 60 句就能脱口而出。';
+}
+function switchView(v){
+  state.view = v;
+  $$('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  $$('#navInner button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  ['today','all','fav','stats'].forEach(k=>$('#view-'+k).classList.toggle('hidden', k!==v));
+  if (v==='all'){ const q = ($('#searchBox').value||'').trim().toLowerCase();
+    const list = SENT.filter(s=> !q || s.en.toLowerCase().includes(q) || s.zh.includes(q) || s.tag.includes(q) || s.ipa.toLowerCase().includes(q));
+    renderGrid($('#allGrid'), list); }
+  if (v==='fav') renderGrid($('#favGrid'), SENT.filter(s=>state.favs.includes(s.id)));
+  if (v==='stats') renderStats();
+}
+
+/* ===================== 设置面板 ===================== */
+function openSettings(){
+  const voices = window.speechSynthesis ? speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)) : [];
+  $('#setTitle').textContent = '设置';
+  $('#setBody').innerHTML = ''
+    + (serverMode
+        ? '<div class="setrow"><div class="k">录音文件夹路径<small>服务器会把跟读录音直接写进这个文件夹，并自动维护《跟读记录.csv》</small></div>'
+          + '<input type="text" id="sPath" value="'+serverFolder.replace(/"/g,'&quot;')+'" style="width:230px"></div>'
+        : '<div class="setrow"><div class="k">录音文件夹<small>跟读录音固定保存到该文件夹，并生成《跟读记录.csv》</small></div>'
+          + '<button class="btn ghost" id="sPick">选择文件夹</button></div>')
+    + '<div class="setrow"><div class="k">自动播放下一句<small>播完当前句自动播放下一句</small></div><div class="sw" id="sAuto"></div></div>'
+    + '<div class="setrow"><div class="k">跟读模式<small>播放标准音→倒数 3 秒→自动开始录音</small></div><div class="sw" id="sShadow"></div></div>'
+    + '<div class="setrow"><div class="k">每天随机换人朗读<small>每天自动换一个朗读者，同一天保持不变</small></div><div class="sw" id="sRand"></div></div>'
+    + '<div class="setrow"><div class="k">系统语音（兜底）<small>用于点击单词发音；默认自动选择 en-US</small></div>'
+    +   '<select id="sVoice"><option value="">自动选择美式</option>'+voices.map(x=>'<option value="'+x.name+'"'+(x.name===state.ttsVoice?' selected':'')+'>'+x.name+' ('+x.lang+')</option>').join('')+'</select></div>'
+    + '<div class="setrow"><div class="k">默认语速<small>播放参考音时的速度</small></div>'
+    +   '<select id="sRate">'+[0.7,0.85,1,1.15].map(r=>'<option value="'+r+'"'+(r===state.rate?' selected':'')+'>'+r+'×</option>').join('')+'</select></div>'
+    + '<div class="setrow"><div class="k">录音格式<small>优先 MP4(AAC)，浏览器不支持时用 WebM</small></div><span style="color:var(--muted)">'+(pickMime()||'默认')+'</span></div>'
+    + (serverMode ? '<div class="setrow"><div class="k">清空录音文件夹<small>删除该文件夹内所有「跟读」录音与索引记录，不可撤销</small></div>'
+        + '<button class="btn ghost" id="sReset">清空</button></div>' : '');
+  if (serverMode){
+    $('#sPath').addEventListener('change', async ()=>{
+      const v = $('#sPath').value.trim();
+      if (!v) return;
+      try {
+        const r = await fetch('/api/config', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({folder:v})});
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || 'HTTP '+r.status);
+        serverFolder = j.folder; setFolderUI(serverFolder, true); toast('录音文件夹已改为 '+serverFolder, 'ok');
+      } catch(e){ toast('修改失败：'+(e.message||e), 'err'); }
+    });
+    const rs = $('#sReset');
+    if (rs) rs.addEventListener('click', async ()=>{
+      if (!confirm('确定清空「'+serverFolder+'」里所有跟读录音和索引记录吗？此操作不可撤销。')) return;
+      try {
+        const r = await fetch('/api/reset', {method:'POST'});
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || 'HTTP '+r.status);
+        toast('已清空 '+j.removed+' 条录音', 'ok');
+      } catch(e){ toast('清空失败：'+(e.message||e), 'err'); }
+    });
+  } else {
+    $('#sPick').addEventListener('click', pickFolder);
+  }
+  $('#sAuto').classList.toggle('on', LS.get('autoNext', false));
+  $('#sShadow').classList.toggle('on', state.shadowMode);
+  $('#sAuto').addEventListener('click', e=>{ const v2 = !e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on', v2); LS.set('autoNext', v2); });
+  $('#sShadow').addEventListener('click', e=>{ state.shadowMode = !state.shadowMode; e.currentTarget.classList.toggle('on', state.shadowMode); saveState(); });
+  const sr = $('#sRand');
+  sr.classList.toggle('on', LS.get('dailyRandomVoice', false));
+  sr.addEventListener('click', e=>{
+    const v = !e.currentTarget.classList.contains('on');
+    e.currentTarget.classList.toggle('on', v); LS.set('dailyRandomVoice', v);
+    if (v){ currentVoice = dailyVoice(); LS.set('voice', currentVoice); renderVoices(); toast('今天的朗读者：'+(VOICES.find(x=>x.key===currentVoice)||{}).name, 'ok'); }
+  });
+  $('#sVoice').addEventListener('change', e=>{ state.ttsVoice = e.target.value; saveState(); toast('已切换系统语音'); });
+  $('#sRate').addEventListener('change', e=>{ state.rate = +e.target.value; $$('#speeds button').forEach(b=>b.classList.toggle('on', +b.dataset.rate===state.rate)); });
+  $('#mask').classList.add('on');
+}
+
+/* ===================== 事件绑定 ===================== */
+function bind(){
+  $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) switchView(b.dataset.view); });
+  $('#navInner').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) switchView(b.dataset.view); });
+  $('#themeBtn').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const nx = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nx);
+    LS.set('theme', nx);
+  });
+  $('#setBtn').addEventListener('click', openSettings);
+  $('#setClose').addEventListener('click', ()=>$('#mask').classList.remove('on'));
+  $('#mask').addEventListener('click', e=>{ if(e.target === $('#mask')) $('#mask').classList.remove('on'); });
+  $('#setDanger').addEventListener('click', ()=>{
+    if (!confirm('确定清空本机所有学习数据（收藏、打卡记录、录音索引）？已保存到文件夹的录音文件不会被删除。')) return;
+    Object.keys(localStorage).filter(k=>k.startsWith('edk_')).forEach(k=>localStorage.removeItem(k));
+    toast('已清空本地数据，正在刷新…'); setTimeout(()=>location.reload(), 800);
+  });
+  $('#playBtn').addEventListener('click', togglePlay);
+  $('#speeds').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    state.rate = +b.dataset.rate; LS.set('rate', state.rate);
+    $$('#speeds button').forEach(x=>x.classList.toggle('on', x===b));
+    refAudio.playbackRate = state.rate;
+    if (!refAudio.paused) playCurrent(state.rate);
+  });
+  $('#hStar').addEventListener('click', ()=>{
+    const id = SENT[state.cur].id;
+    const i = state.favs.indexOf(id);
+    if (i>=0) state.favs.splice(i,1); else state.favs.push(id);
+    saveState(); renderSentence(); renderStats();
+    toast(i>=0?'已取消收藏':'已收藏 ★', 'ok');
+  });
+  $('#btnPhonetic').addEventListener('click', ()=>{ state.showPhonetic=!state.showPhonetic; saveState(); renderSentence(); });
+  $('#btnZh').addEventListener('click', ()=>{ state.showZh=!state.showZh; state.selfTest=false; saveState(); renderSentence(); });
+  $('#btnSelfTest').addEventListener('click', ()=>{ state.selfTest=!state.selfTest; saveState(); renderSentence(); });
+  $('#btnPrev').addEventListener('click', ()=>{ state.cur = (state.cur-1+SENT.length)%SENT.length; renderSentence(); });
+  $('#btnNext').addEventListener('click', ()=>{ state.cur = (state.cur+1)%SENT.length; renderSentence(); });
+  $('#recBtn').addEventListener('click', ()=>{ if (mediaRec && mediaRec.state==='recording') stopRecording(); else startRecording(); });
+  $('#btnShadow').addEventListener('click', ()=>{ if (state.shadowMode) shadowMode(); else { playCurrent(0.85); setTimeout(()=>startRecording(), 300); } });
+  $('#btnRetry').addEventListener('click', ()=>{ state.cur = dailyIndex(); renderSentence(); toast('已回到今天这一句'); });
+  $('#btnOpenRecs').addEventListener('click', async ()=>{
+    if (serverMode){
+      try { const r = await fetch('/api/openfolder'); if(!r.ok) throw new Error('HTTP '+r.status); toast('已在资源管理器中打开录音文件夹', 'ok'); }
+      catch(e){ toast('打开失败：'+(e.message||e), 'err'); }
+      return;
+    }
+    if (state.folderName) return toast('录音文件夹：'+state.folderName+'（可在资源管理器中打开查看）');
+    toast('还没有设置录音文件夹，点「选择文件夹」', 'err');
+  });
+  $('#pickFolder').addEventListener('click', pickFolder);
+  $('#searchBox').addEventListener('input', ()=>switchView('all'));
+  document.addEventListener('keydown', e=>{
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    if (e.code === 'Space'){ e.preventDefault(); togglePlay(); }
+    else if (e.key === 'r' || e.key === 'R'){ e.preventDefault(); if (mediaRec && mediaRec.state==='recording') stopRecording(); else startRecording(); }
+    else if (e.key === 'ArrowLeft'){ state.cur=(state.cur-1+SENT.length)%SENT.length; renderSentence(); }
+    else if (e.key === 'ArrowRight'){ state.cur=(state.cur+1)%SENT.length; renderSentence(); }
+    else if (e.key === 'f' || e.key === 'F'){ $('#hStar').click(); }
+    else if (e.key === 'Escape'){ $('#mask').classList.remove('on'); }
+  });
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+}
+
+/* ===================== 启动 ===================== */
+function dailyVoice(){
+  if (!LS.get('dailyRandomVoice', false)) return currentVoice;
+  const key = todayKey();
+  let h = 0; for (let i=0;i<key.length;i++) h = (h*31 + key.charCodeAt(i)) >>> 0;
+  return VOICES[h % VOICES.length].key;
+}
+function updateDeckSub(){
+  const v = VOICES.find(x=>x.key===currentVoice);
+  const multi = /^https?:$/.test(location.protocol);
+  $('#deckSub').textContent = multi
+    ? (VOICES.length + ' 个美式音色 · 当前：' + (v? v.name : currentVoice) + '（点击下方切换）')
+    : ('当前：' + (v? v.name : currentVoice) + ' · 默认音色已内嵌，离线可听；切换更多音色请用启动器打开');
+}
+function updateRecHint(){
+  const el = $('#recHint');
+  if (/^https?:$/.test(location.protocol) && !serverMode){
+    el.innerHTML = '点「开始录音」→ 读完这句 → 再点一次结束。当前是以网址方式打开，录音会保存到浏览器的下载目录；'
+      + '想要<b>自动存进固定文件夹</b>，请用桌面上的「启动每日一句英语.cmd」打开本地版。';
+  } else {
+    el.innerHTML = '点「开始录音」→ 读完这句 → 再点一次结束，录音会自动存进固定文件夹，并在文件夹里生成一份《跟读记录.csv》索引。'
+      + '想先听标准音，可点上方 ▶；点英文句子里的<b>任意单词</b>，会单独读出那个词。'
+      + '想一步到位，点「跟读模式」自动完成"听 → 倒数 → 录音 → 自动保存"。';
+  }
+}
+function boot(){
+  const th = LS.get('theme','dark'); document.documentElement.setAttribute('data-theme', th);
+  state.rate = LS.get('rate', 1);
+  state.cur = dailyIndex();
+  currentVoice = dailyVoice(); LS.set('voice', currentVoice);
+  const d = new Date();
+  $('#dateChip').textContent = d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+'日一二三四五六'[d.getDay()];
+  $('#streakChip').innerHTML = '🔥 连续 <b>'+(state.streak||0)+'</b> 天';
+  $$('#speeds button').forEach(b=>b.classList.toggle('on', +b.dataset.rate===state.rate));
+  renderVoices(); updateDeckSub(); updateRecHint();
+  renderSentence(); renderRecs(); renderStats(); bind();
+  (async ()=>{
+    if (!await checkServer()) await initFolder();
+    updateDeckSub(); updateRecHint(); renderVoices();
+  })();
+  setInterval(()=>{ $('#streakChip').innerHTML = '🔥 连续 <b>'+(state.streak||0)+'</b> 天'; }, 60000);
+}
+boot();
+</script>
+<script>window.__EDK_BUILD__="2026-12-20T06:07:41.455Z";</script>
+</body>
+</html>

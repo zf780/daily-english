@@ -1,6 +1,7 @@
-# 还原出来的二进制资产不入库（来源是 audio-b64/ 与 assets-manifest.json）
-audio/
-使用说明.pdf
+# 还原出来的产物（不入库，来源是 assets-b64/ 与 assets-manifest.json）
+site/audio/
+site/每日一句英语.html
+site/使用说明.pdf
 
 # 系统与编辑器
 Thumbs.db
